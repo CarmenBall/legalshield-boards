@@ -6,6 +6,7 @@ import { boards } from "@/lib/content";
 import { Language } from "@/types";
 import { BoardSidebar } from "@/components/board-sidebar";
 import { ScriptCard } from "@/components/script-card";
+import { DailyChecklist } from "@/components/daily-checklist";
 import { LanguageToggle } from "@/components/language-toggle";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -89,6 +90,8 @@ export default function HomePage() {
         />
 
         <main className="flex-1 space-y-6 p-6">
+          <DailyChecklist language={language} />
+
           <div>
             <h2 className="text-2xl font-bold">{activeBoard.label[language]}</h2>
             <p className="mt-1 text-sm text-muted-foreground">
