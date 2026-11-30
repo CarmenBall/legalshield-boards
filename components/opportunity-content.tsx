@@ -46,6 +46,7 @@ const COPY = {
       "You're coachable and willing to follow a system that already works",
       "You're tired of trading all your time for someone else's paycheck",
     ],
+    testimonialsHeading: "What Others Are Saying",
     ctaHeading: "Ready to Take a Closer Look?",
     ctaBody: "No pressure, no obligation — just a conversation and the real information.",
     ctaButton: "Save My Seat",
@@ -79,6 +80,7 @@ const COPY = {
       "Eres coachable y estás dispuesto/a a seguir un sistema que ya funciona",
       "Estás cansado/a de cambiar todo tu tiempo por el sueldo de otra persona",
     ],
+    testimonialsHeading: "Lo Que Otros Dicen",
     ctaHeading: "¿Listo/a Para Verlo Más de Cerca?",
     ctaBody: "Sin presión, sin obligación — solo una conversación y la información real.",
     ctaButton: "Reservar Mi Lugar",
@@ -89,14 +91,22 @@ const COPY = {
   },
 };
 
+export interface PublicTestimony {
+  id: string;
+  kind: string;
+  name: string;
+  message: string;
+}
+
 interface OpportunityContentProps {
+  testimonies?: PublicTestimony[];
   associateName?: string;
   associatePhone?: string;
   customStory?: string;
   vipHref?: string;
 }
 
-export function OpportunityContent({ associateName, associatePhone, customStory, vipHref = "/vip" }: OpportunityContentProps) {
+export function OpportunityContent({ associateName, associatePhone, customStory, vipHref = "/vip", testimonies = [] }: OpportunityContentProps) {
   const [language, setLanguage] = useState<Language>("en");
   const t = COPY[language];
   const isPersonalized = Boolean(customStory);
@@ -193,6 +203,20 @@ export function OpportunityContent({ associateName, associatePhone, customStory,
             ))}
           </div>
         </section>
+
+        {testimonies.length > 0 && (
+          <section>
+            <h2 className="mb-4 text-xl font-bold">{t.testimonialsHeading}</h2>
+            <div className="space-y-4">
+              {testimonies.map((item) => (
+                <blockquote key={item.id} className="rounded-lg border bg-muted/30 p-4">
+                  <p className="whitespace-pre-line text-sm leading-relaxed">{`“${item.message}”`}</p>
+                  <footer className="mt-2 text-xs font-medium text-muted-foreground">{`— ${item.name}`}</footer>
+                </blockquote>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="rounded-xl bg-primary/10 p-8 text-center">
           <h2 className="mb-2 text-xl font-bold">{t.ctaHeading}</h2>

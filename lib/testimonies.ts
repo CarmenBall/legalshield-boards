@@ -11,6 +11,14 @@ export interface Testimony {
   createdAt: string;
 }
 
+// Only what is safe to show publicly: never the contact info
+export interface PublicTestimony {
+  id: string;
+  kind: string;
+  name: string;
+  message: string;
+}
+
 interface TestimonyRow {
   id: string;
   kind: string;
@@ -60,6 +68,21 @@ export async function listTestimonies(): Promise<Testimony[]> {
     `SELECT id, kind, name, contact, message, status, created_at FROM testimonies ORDER BY created_at DESC`
   );
   return rows.map(mapRow);
+}
+
+// Approved only, newest first. Returns an empty list on any problem so a database
+// hiccup can never break the public Opportunity pages.
+export async function getApprovedTestimonies(limit = 6): Promise<PublicTestimony[]> {
+  try {
+    await ensureTable();
+    const { rows } = await getPool().query<{ id: string; kind: string; name: string; message: string }>(
+      `SELECT id, kind, name, message FROM testimonies WHERE status = 'approved' AND permission = TRUE ORDER BY created_at DESC LIMIT $1`,
+      [limit]
+    );
+    return rows;
+  } catch {
+    return [];
+  }
 }
 
 export async function setTestimonyStatus(id: string, status: string): Promise<boolean> {

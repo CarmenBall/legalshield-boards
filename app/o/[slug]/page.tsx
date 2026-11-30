@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { getAssociateBySlug } from "@/lib/associates";
+import { getApprovedTestimonies } from "@/lib/testimonies";
 import { OpportunityContent } from "@/components/opportunity-content";
+
+export const dynamic = "force-dynamic";
 
 export default async function AssociateOpportunityPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -21,12 +24,15 @@ export default async function AssociateOpportunityPage({ params }: { params: Pro
     );
   }
 
+  const testimonies = await getApprovedTestimonies();
+
   return (
     <OpportunityContent
       associateName={associate.name}
       associatePhone={associate.phone}
       customStory={associate.story || defaultStoryFallback}
       vipHref={`/vip/${associate.slug}`}
+      testimonies={testimonies}
     />
   );
 }
