@@ -130,4 +130,27 @@ No necesité convertirme en otra persona. Solo necesité un sistema, algo de con
 Si eres un profesional explorando cómo podría verse una segunda fuente de ingresos sin agregar 20 horas a tu semana, con gusto comparto lo que me ha funcionado — sin venta, solo una conversación.`,
     },
   },
+  {
+    id: "recruiting-welcome",
+    title: { en: "Welcome Message to New Recruit", es: "Mensaje de Bienvenida para Nuevo Recluta" },
+    tags: ["welcome", "first-touch", "new-recruit"],
+    body: {
+      en: `Welcome to the team, [Name]! 🎉 I'm genuinely excited to have you here.
+Here's what happens next:
+1️⃣ I'll add you to our team group chat so you can meet everyone.
+2️⃣ You'll get access to this Boards library — everything you need (scripts, posts, talking points) lives here in English and Spanish.
+3️⃣ We'll hop on a quick call this week to walk through your first steps and answer any questions.
+Start with the "Get Started Right" checklist in the left menu — it walks you through your first week one step at a time.
+This works because we duplicate what's already working — you don't have to reinvent anything. Just plug in, follow the system, and lean on me anytime.
+So glad you're here. Let's go! 💪`,
+      es: `¡Bienvenido/a al equipo, [Nombre]! 🎉 Estoy genuinamente emocionada de tenerte aquí.
+Esto es lo que sigue:
+1️⃣ Te voy a agregar a nuestro chat de grupo del equipo para que conozcas a todos.
+2️⃣ Tendrás acceso a esta biblioteca de Boards — todo lo que necesitas (guiones, publicaciones, puntos clave) está aquí en inglés y español.
+3️⃣ Haremos una llamada rápida esta semana para repasar tus primeros pasos y responder tus preguntas.
+Empieza con la lista "Empieza Bien" en el menú de la izquierda — te guía por tu primera semana paso a paso.
+Esto funciona porque duplicamos lo que ya está funcionando — no tienes que reinventar nada. Solo conéctate, sigue el sistema, y apóyate en mí cuando quieras.
+Qué alegría tenerte aquí. ¡Vamos! 💪`,
+    },
+  },
 ];

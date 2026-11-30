@@ -1,6 +1,5 @@
 import { BoardCategory } from "@/types";
 import { networkingAndLnaBoards } from "@/lib/networking-lna-boards";
-import { onboardingBoard } from "@/lib/onboarding-board";
 import { recruitingExtraItems } from "@/lib/recruiting-extra";
 import { objectionsExtraItems } from "@/lib/objections-extra";
 import { openingExtraItems } from "@/lib/opening-extra";
@@ -194,5 +193,4 @@ Comenta "PROTEGER" y te enviaré los detalles.`,
   ...networkingAndLnaBoards,
   hostANightBoard,
   incomeTrackerBoard,
-  onboardingBoard,
 ];

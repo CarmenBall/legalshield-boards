@@ -60,15 +60,26 @@ const STEPS: Step[] = [
     id: "scripts",
     en: {
       title: "Read the opening scripts",
-      body: "On the main page, open Opening & Follow-Up Scripts and Objection Handling. Pick two or three that sound like you. Remember to replace anything in [brackets] before you send.",
+      body: "On the main page, open Opening & Follow-Up Scripts and Objection Handling. Pick two or three that sound like you. Tap Copy on any card, switch English/Español at the top to match who you are messaging, and replace anything in [brackets] before you send. Treat each script as a starting point, not something to recite word for word.",
     },
     es: {
       title: "Lee los guiones de apertura",
-      body: "En la página principal, abre Guiones de Apertura y Seguimiento y Manejo de Objeciones. Elige dos o tres que suenen como tú. Recuerda reemplazar lo que esté en [corchetes] antes de enviar.",
+      body: "En la página principal, abre Guiones de Apertura y Seguimiento y Manejo de Objeciones. Elige dos o tres que suenen como tú. Toca Copiar en cualquier tarjeta, cambia entre inglés/Español arriba según a quién le escribes, y reemplaza lo que esté en [corchetes] antes de enviar. Piensa en cada guion como un punto de partida, no algo para recitar palabra por palabra.",
     },
     href: "/",
     linkEn: "Open the boards",
     linkEs: "Abrir los tableros",
+  },
+  {
+    id: "rules",
+    en: {
+      title: "Know the ground rules",
+      body: "Before you post or message anyone: use only official LegalShield logos, colors and approved language. Never guarantee income or promise specific earnings — share real stories with context. Do not make legal claims beyond official materials. Not sure if something is okay? Send it to your sponsor before you publish it. It takes two minutes and protects you, the team and the company.",
+    },
+    es: {
+      title: "Conoce las reglas básicas",
+      body: "Antes de publicar o escribirle a alguien: usa solo logotipos, colores y lenguaje oficial y aprobado de LegalShield. Nunca garantices ingresos ni prometas ganancias específicas — comparte historias reales con contexto. No hagas afirmaciones legales más allá de los materiales oficiales. ¿No estás seguro/a si algo está bien? Envíaselo a tu patrocinador antes de publicarlo. Toma dos minutos y te protege a ti, al equipo y a la empresa.",
+    },
   },
   {
     id: "first5",

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { BoardCategory, Language } from "@/types";
 import { cn } from "@/lib/utils";
-import { FolderOpen, Shield, MessageSquare, AlertCircle, Calendar, Users, Rocket, Heart, Target, Award } from "lucide-react";
+import { FolderOpen, Shield, MessageSquare, AlertCircle, Calendar, Rocket, Heart, Target, Award } from "lucide-react";
 
 const ICONS: Record<string, typeof FolderOpen> = {
   recruiting: MessageSquare,
@@ -11,7 +11,6 @@ const ICONS: Record<string, typeof FolderOpen> = {
   "opening-scripts": FolderOpen,
   objections: AlertCircle,
   networking: Calendar,
-  onboarding: Users,
 };
 
 interface BoardSidebarProps {
