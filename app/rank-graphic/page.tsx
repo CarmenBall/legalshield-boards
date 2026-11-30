@@ -13,6 +13,19 @@ import { Shield, ArrowLeft, Download, Share2, ImageIcon } from "lucide-react";
 const GOLD = "#d4a537";
 const GOLD_LIGHT = "#f3d77c";
 
+const RANKS = [
+  "Associate",
+  "Senior Associate",
+  "Manager",
+  "Senior Manager",
+  "Director",
+  "Senior Director",
+  "Executive Director",
+  "Platinum Executive Director",
+];
+
+const OTHER_RANK = "__other";
+
 const PRESETS = [
   { id: "rank", en: "EARNED A NEW RANK", es: "LOGRÓ UN NUEVO RANGO" },
   { id: "pc", en: "QUALIFIED FOR PERFORMANCE CLUB", es: "CALIFICÓ PARA EL CLUB DE DESEMPEÑO" },
@@ -31,7 +44,10 @@ const COPY = {
     name: "Name",
     achievement: "What are you celebrating?",
     custom: "Your own headline",
-    title: "Rank or title (type it exactly as LegalShield shows it)",
+    title: "Rank or title",
+    noRank: "No rank (leave blank)",
+    otherRank: "Other (type my own)",
+    customRank: "Your rank or title, exactly as LegalShield shows it",
     date: "Date (optional)",
     photo: "Photo (optional)",
     format: "Size",
@@ -51,7 +67,10 @@ const COPY = {
     name: "Nombre",
     achievement: "¿Qué estás celebrando?",
     custom: "Tu propio titular",
-    title: "Rango o título (escríbelo exactamente como lo muestra LegalShield)",
+    title: "Rango o título",
+    noRank: "Sin rango (dejar en blanco)",
+    otherRank: "Otro (escribir el mío)",
+    customRank: "Tu rango o título, tal como lo muestra LegalShield",
     date: "Fecha (opcional)",
     photo: "Foto (opcional)",
     format: "Tamaño",
@@ -267,7 +286,9 @@ export default function RankGraphicPage() {
   const [name, setName] = useState("");
   const [preset, setPreset] = useState("rank");
   const [custom, setCustom] = useState("");
-  const [title, setTitle] = useState("");
+  const [rankChoice, setRankChoice] = useState("");
+  const [customTitle, setCustomTitle] = useState("");
+  const title = rankChoice === OTHER_RANK ? customTitle : rankChoice;
   const [dateText, setDateText] = useState("");
   const [format, setFormat] = useState<"feed" | "story">("feed");
   const [photo, setPhoto] = useState<HTMLImageElement | null>(null);
@@ -397,8 +418,28 @@ export default function RankGraphicPage() {
 
               <div className="space-y-1.5">
                 <Label htmlFor="rg-title">{t.title}</Label>
-                <Input id="rg-title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={50} />
+                <select
+                  id="rg-title"
+                  value={rankChoice}
+                  onChange={(e) => setRankChoice(e.target.value)}
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                >
+                  <option value="">{t.noRank}</option>
+                  {RANKS.map((r) => (
+                    <option key={r} value={r}>
+                      {r}
+                    </option>
+                  ))}
+                  <option value={OTHER_RANK}>{t.otherRank}</option>
+                </select>
               </div>
+
+              {rankChoice === OTHER_RANK && (
+                <div className="space-y-1.5">
+                  <Label htmlFor="rg-custom-rank">{t.customRank}</Label>
+                  <Input id="rg-custom-rank" value={customTitle} onChange={(e) => setCustomTitle(e.target.value)} maxLength={50} />
+                </div>
+              )}
 
               <div className="space-y-1.5">
                 <Label htmlFor="rg-date">{t.date}</Label>
