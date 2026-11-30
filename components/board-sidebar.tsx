@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { BoardCategory, Language } from "@/types";
 import { cn } from "@/lib/utils";
-import { FolderOpen, Shield, MessageSquare, AlertCircle, Calendar, Users } from "lucide-react";
+import { FolderOpen, Shield, MessageSquare, AlertCircle, Calendar, Users, Rocket } from "lucide-react";
 
 const ICONS: Record<string, typeof FolderOpen> = {
   recruiting: MessageSquare,
@@ -26,6 +27,13 @@ export function BoardSidebar({ boards, activeId, language, onSelect }: BoardSide
       <h2 className="mb-4 px-2 text-lg font-bold">
         {language === "en" ? "Boards" : "Tableros"}
       </h2>
+      <Link
+        href="/start"
+        className="mb-2 flex w-full items-center gap-3 rounded-lg bg-primary px-3 py-2 text-left text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+      >
+        <Rocket className="h-4 w-4 shrink-0" />
+        <span>{language === "en" ? "Get Started Right" : "Empieza Bien"}</span>
+      </Link>
       {boards.map((board) => {
         const Icon = ICONS[board.id] ?? FolderOpen;
         const isActive = board.id === activeId;
