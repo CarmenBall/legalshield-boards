@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Phone, Mail, Calendar, FileText, Loader2, Check, CalendarClock } from "lucide-react";
 import { LeadRecord } from "@/lib/leads";
 import { followUpUrgency, formatFollowUpDate } from "@/lib/date-utils";
+import { FollowUpDraft } from "@/components/follow-up-draft";
 
 export const STATUS_OPTIONS = ["Not Started", "Contacted", "Follow-Up Scheduled", "Enrolled", "Not Interested"];
 
@@ -162,6 +163,8 @@ export function LeadCard({ lead, onUpdate }: { lead: LeadRecord; onUpdate: (lead
             <span className="whitespace-pre-line">{lead.notes}</span>
           </div>
         )}
+
+        <FollowUpDraft lead={lead} />
 
         <div className="space-y-1.5">
           <label className="text-xs font-medium text-foreground">Add a Note</label>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { BoardCategory, Language } from "@/types";
 import { cn } from "@/lib/utils";
-import { FolderOpen, Shield, MessageSquare, AlertCircle, Calendar, Users, Rocket, Heart, Target } from "lucide-react";
+import { FolderOpen, Shield, MessageSquare, AlertCircle, Calendar, Users, Rocket, Heart, Target, Award } from "lucide-react";
 
 const ICONS: Record<string, typeof FolderOpen> = {
   recruiting: MessageSquare,
@@ -41,6 +41,13 @@ export function BoardSidebar({ boards, activeId, language, onSelect }: BoardSide
       >
         <Target className="h-4 w-4 shrink-0" />
         <span>{en ? "Monthly Goal Tracker" : "Meta Mensual"}</span>
+      </Link>
+      <Link
+        href="/rank-graphic"
+        className="flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm font-medium transition-colors hover:bg-accent"
+      >
+        <Award className="h-4 w-4 shrink-0" />
+        <span>{en ? "Celebration Graphic" : "Gráfico de Celebración"}</span>
       </Link>
       <Link
         href="/testimony"
