@@ -149,7 +149,8 @@ function draw(canvas: HTMLCanvasElement, d: DrawInput) {
     const x = rnd() * W;
     const y = rnd() * H;
     const r = 3 + rnd() * 7;
-    ctx.globalAlpha = 0.18 + rnd() * 0.35;
+    const inCenter = x > 120 && x < W - 120 && y > 230 * k && y < H - 170 * k;
+    ctx.globalAlpha = (0.18 + rnd() * 0.35) * (inCenter ? 0.25 : 1);
     ctx.fillStyle = i % 3 === 0 ? "#ffffff" : i % 3 === 1 ? GOLD : GOLD_LIGHT;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -165,24 +166,24 @@ function draw(canvas: HTMLCanvasElement, d: DrawInput) {
   ctx.strokeStyle = GOLD_LIGHT;
   ctx.strokeRect(56, 56, W - 112, H - 112);
 
-  star(ctx, 150, 170 * k, 34, GOLD_LIGHT);
-  star(ctx, W - 150, 170 * k, 34, GOLD_LIGHT);
-  star(ctx, 120, H - 160 * k, 24, GOLD);
-  star(ctx, W - 120, H - 160 * k, 24, GOLD);
+  star(ctx, 130, 125 * k, 28, GOLD_LIGHT);
+  star(ctx, W - 130, 125 * k, 28, GOLD_LIGHT);
+  star(ctx, 120, H - 125 * k, 24, GOLD);
+  star(ctx, W - 120, H - 125 * k, 24, GOLD);
 
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
 
   // headline
   ctx.fillStyle = GOLD_LIGHT;
-  const hPx = fitFont(ctx, d.headline, W - 260, 80);
+  const hPx = fitFont(ctx, d.headline, W - 340, 80);
   ctx.font = `800 ${hPx}px ${FONT}`;
-  ctx.fillText(d.headline, W / 2, 190 * k);
+  ctx.fillText(d.headline, W / 2, 215 * k);
 
   // photo or initials
   const cx = W / 2;
-  const cy = 520 * k;
-  const R = 190;
+  const cy = 500 * k;
+  const R = 170;
   ctx.save();
   ctx.beginPath();
   ctx.arc(cx, cy, R + 12, 0, Math.PI * 2);
@@ -222,20 +223,20 @@ function draw(canvas: HTMLCanvasElement, d: DrawInput) {
   ctx.fillStyle = "#ffffff";
   const nPx = fitFont(ctx, d.name, W - 180, 88, 800);
   ctx.font = `800 ${nPx}px ${FONT}`;
-  ctx.fillText(d.name, W / 2, 830 * k);
+  ctx.fillText(d.name, W / 2, 800 * k);
 
   // achievement label
   ctx.fillStyle = GOLD;
   const lPx = fitFont(ctx, d.label, W - 160, 42, 700);
   ctx.font = `700 ${lPx}px ${FONT}`;
-  ctx.fillText(d.label, W / 2, 900 * k);
+  ctx.fillText(d.label, W / 2, 865 * k);
 
   // rank / title, up to two lines
-  let y = 1030 * k;
+  let y = 985 * k;
   if (d.title.trim()) {
     ctx.fillStyle = "#ffffff";
     let lines: string[] = [];
-    let size = 112;
+    let size = 96;
     for (; size >= 48; size -= 4) {
       ctx.font = `800 ${size}px ${FONT}`;
       lines = wrapLines(ctx, d.title.trim(), W - 200);
@@ -251,14 +252,14 @@ function draw(canvas: HTMLCanvasElement, d: DrawInput) {
   if (d.date.trim()) {
     ctx.fillStyle = GOLD_LIGHT;
     ctx.font = `600 40px ${FONT}`;
-    ctx.fillText(d.date.trim(), W / 2, y + 90 * k);
+    ctx.fillText(d.date.trim(), W / 2, y + 85 * k);
   }
 
   // footer
   ctx.fillStyle = GOLD;
   const fPx = fitFont(ctx, d.footer, W - 220, 34, 700);
   ctx.font = `700 ${fPx}px ${FONT}`;
-  ctx.fillText(d.footer, W / 2, H - 120 * k);
+  ctx.fillText(d.footer, W / 2, H - 100 * k);
 }
 
 export default function RankGraphicPage() {
